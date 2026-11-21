@@ -41,6 +41,7 @@ GameJoltIntegration="*uid://cjdxuubn1ftat"
 AchievementOverlayLayer="*uid://de3xh1kcifin1"
 OnQuit="*uid://m6w5vac7dbqd"
 OnAutoloadFinish="*uid://hs0g2iuax5mu"
+GlyphProvider="*uid://bm7a1cqpsve0e"
 
 [display]
 

@@ -36,6 +36,8 @@ func _ready() -> void:
 	else:
 		config.default_ui_scale = 1.0
 	
+	# TODO: Disable achievement popups on platforms that have them already
+	
 	OptionsLifecycle.start_up()
 	
 	if OS.has_feature("newgrounds"):

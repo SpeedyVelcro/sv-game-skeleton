@@ -1,9 +1,6 @@
 class_name _AchievementOverlayLayer
 extends CanvasLayer
 
-# TODO: This hack won't be necessary once AchievementOverlay is given a class_name.
-const AchievementOverlayType := preload("res://addons/sv_achievements/ui/achievement_overlay/achievement_overlay.gd")
-
 @export_group("Internal Nodes")
 @export var achievement_overlay: Node
 @export var show_popup_option_accessor: OptionAccessor
@@ -25,11 +22,10 @@ func _set_show_popup_untyped(value: Variant) -> void:
 
 
 func _set_popup_corner_untyped(value: Variant) -> void:
-	# TODO: Can't currently check by enum type because achievement_overlay doesn't have a strong type.
 	if value is float:
 		value = roundi(value)
 	
-	if value is not AchievementOverlayType.SceneCorner:
+	if value is not _AchievementOverlay.SceneCorner:
 		push_error("Cannot set popup corner as it is wrong type.")
 		return
 	

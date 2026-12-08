@@ -2,7 +2,7 @@ class_name _AchievementOverlayLayer
 extends CanvasLayer
 
 @export_group("Internal Nodes")
-@export var achievement_overlay: Node
+@export var achievement_overlay: _AchievementOverlay
 @export var show_popup_option_accessor: OptionAccessor
 @export var popup_corner_option_accessor: OptionAccessor
 
@@ -31,7 +31,7 @@ func _set_popup_corner_untyped(value: Variant) -> void:
 		push_error("Cannot set popup corner as it is wrong type.")
 		return
 	
-	achievement_overlay.popup_corner = value 
+	achievement_overlay.corner = value 
 
 
 # Signal connection

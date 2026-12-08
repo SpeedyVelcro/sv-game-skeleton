@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cofd6ulk2f0gd" path="res://addons/sv_options_menu/helper/option_accessor.gd" id="4_vr43u"]
 
 [node name="AchievementOverlayLayer" type="CanvasLayer" unique_id=1208508047 node_paths=PackedStringArray("achievement_overlay", "show_popup_option_accessor", "popup_corner_option_accessor")]
+process_mode = 3
 layer = 100000
 script = ExtResource("1_y2g25")
 achievement_overlay = NodePath("SubViewportContainer/UIScalingSubViewport/AchievementOverlay")

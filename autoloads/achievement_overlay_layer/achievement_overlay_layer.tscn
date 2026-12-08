@@ -5,9 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://cnf4r72kds3xj" path="res://addons/sv_achievements/ui/achievement_overlay/achievement_overlay.tscn" id="2_svr8l"]
 [ext_resource type="Script" uid="uid://cofd6ulk2f0gd" path="res://addons/sv_options_menu/helper/option_accessor.gd" id="4_vr43u"]
 
-[node name="AchievementOverlayLayer" type="CanvasLayer" unique_id=1208508047]
+[node name="AchievementOverlayLayer" type="CanvasLayer" unique_id=1208508047 node_paths=PackedStringArray("achievement_overlay", "show_popup_option_accessor", "popup_corner_option_accessor")]
 layer = 100000
 script = ExtResource("1_y2g25")
+achievement_overlay = NodePath("SubViewportContainer/UIScalingSubViewport/AchievementOverlay")
+show_popup_option_accessor = NodePath("ShowPopupOptionAccessor")
+popup_corner_option_accessor = NodePath("PopupCornerOptionAccessor")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=312919703]
 anchors_preset = 15

@@ -86,7 +86,6 @@ theme_override_constants/separation = -6
 
 [node name="AutoInit" type="CheckBox" parent="Container/Settings/VBoxContainer" unique_id=1552363290]
 layout_mode = 2
-button_pressed = true
 text = "Auto init "
 
 [node name="Label" type="Label" parent="Container/Settings/VBoxContainer" unique_id=684251291]

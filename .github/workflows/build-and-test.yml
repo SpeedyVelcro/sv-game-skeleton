@@ -30,8 +30,8 @@ jobs:
           sha_256: ${{ env.GODOT_EXPORT_TEMPLATES_SHA_256 }}
       - name: Inject Version Number
         run: |
-          grep 'config/version=".*"' project.godot || exit 1 # Need this in project.godot for injection to work
-          sed -i 's/\(config\/version="\).*\("\)/\1${{ needs.get-tag.outputs.tag }}\2/' project.godot
+          grep 'config/version=".*"' src/project.godot || exit 1 # Need this in project.godot for injection to work
+          sed -i 's/\(config\/version="\).*\("\)/\1${{ needs.get-tag.outputs.tag }}\2/' src/project.godot
       - name: Build
         run: make linux-x86_64
       - name: Package
@@ -64,6 +64,7 @@ jobs:
       - name: Run gdUnit4 Tests
         uses: MikeSchulze/gdUnit4-action@v1
         with:
+          project_dir: "./src/"
           godot-version: ${{ env.GODOT_VERSION }}
           godot-status: ${{ env.GODOT_STREAM }}
           paths: |

@@ -79,11 +79,11 @@ jobs:
           install: "true"
       - name: Inject Version Number
         run: |
-          grep 'config/version=".*"' project.godot || exit 1 # Need this in project.godot for injection to work
-          sed -i 's/\(config\/version="\).*\("\)/\1${{ needs.get-tag.outputs.tag }}\2/' project.godot
+          grep 'config/version=".*"' src/project.godot || exit 1 # Need this in project.godot for injection to work
+          sed -i 's/\(config\/version="\).*\("\)/\1${{ needs.get-tag.outputs.tag }}\2/' src/project.godot
       - name: Inject PCK Encryption Key
         run: |
-          ./inject-pck-encryption-key.sh newgrounds ${{ secrets.PCK_ENCRYPTION_KEY }}
+          ./scripts/inject-pck-encryption-key.sh newgrounds ${{ secrets.PCK_ENCRYPTION_KEY }} ./src
       - name: Build project
         run: make newgrounds
       - name: Package

@@ -17,31 +17,31 @@ all: linux-x86_64 linux-x86_32 linux-arm64 windows-x86_64 windows-x86_32 windows
 # deleting the .godot folder and then running godot --headless --export-release <template> <path>
 # to see if it produces any errors. If it doesn't, this step might not be needed.
 import:
-	$(GODOT_PATH) --headless --import
+	cd src && $(GODOT_PATH) --headless --import
 
 linux-x86_64: import
-	$(GODOT_PATH) --headless --export-release linux-x86_64 "build/linux-x86_64/$(GAME_SLUG).x86_64"
+	cd src && $(GODOT_PATH) --headless --export-release linux-x86_64 "../build/linux-x86_64/$(GAME_SLUG).x86_64"
 
 linux-x86_32: import
-	$(GODOT_PATH) --headless --export-release linux-x86_32 "build/linux-x86_32/$(GAME_SLUG).x86_32"
+	cd src && $(GODOT_PATH) --headless --export-release linux-x86_32 "../build/linux-x86_32/$(GAME_SLUG).x86_32"
 
 linux-arm64: import
-	$(GODOT_PATH) --headless --export-release linux-arm64 "build/linux-arm64/$(GAME_SLUG).arm64"
+	cd src && $(GODOT_PATH) --headless --export-release linux-arm64 "../build/linux-arm64/$(GAME_SLUG).arm64"
 
 windows-x86_64: import
-	$(GODOT_PATH) --headless --export-release windows-x86_64 "build/windows-x86_64/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release windows-x86_64 "../build/windows-x86_64/$(GAME_SLUG).exe"
 
 windows-x86_32: import
-	$(GODOT_PATH) --headless --export-release windows-x86_32 "build/windows-x86_32/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release windows-x86_32 "../build/windows-x86_32/$(GAME_SLUG).exe"
 
 windows-arm64: import
-	$(GODOT_PATH) --headless --export-release windows-arm64 "build/windows-arm64/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release windows-arm64 "../build/windows-arm64/$(GAME_SLUG).exe"
 
 macos-universal: import
-	$(GODOT_PATH) --headless --export-release macos-universal "build/macos-universal/$(GAME_SLUG).app"
+	cd src && $(GODOT_PATH) --headless --export-release macos-universal "../build/macos-universal/$(GAME_SLUG).app"
 
 web: import
-	$(GODOT_PATH) --headless --export-release web "build/web/index.html"
+	cd src && $(GODOT_PATH) --headless --export-release web "../build/web/index.html"
 
 # NB: You must set encryption keys on the relevant export templates before
 # making encrypted builds, otherwise PCKs will not be protected. Additionally,
@@ -58,32 +58,32 @@ encrypted-except-macos: newgrounds game_jolt-except-macos
 encrypted-macos: game_jolt-macos-universal
 
 newgrounds: import
-	$(GODOT_PATH) --headless --export-release newgrounds "build/newgrounds/index.html"
+	cd src && $(GODOT_PATH) --headless --export-release newgrounds "../build/newgrounds/index.html"
 
 game_jolt: game_jolt-except-macos game_jolt-macos-universal
 
 game_jolt-except-macos: game_jolt-linux-x86_64 game_jolt-linux-x86_32 game_jolt-linux-arm64 game_jolt-windows-x86_64 game_jolt-windows-x86_32 game_jolt-windows-arm64 game_jolt-macos-universal game_jolt-web
 
 game_jolt-linux-x86_64: import
-	$(GODOT_PATH) --headless --export-release game_jolt-linux-x86_64 "build/game_jolt/linux-x86_64/$(GAME_SLUG).x86_64"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-linux-x86_64 "../build/game_jolt/linux-x86_64/$(GAME_SLUG).x86_64"
 
 game_jolt-linux-x86_32: import
-	$(GODOT_PATH) --headless --export-release game_jolt-linux-x86_32 "build/game_jolt/linux-x86_32/$(GAME_SLUG).x86_32"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-linux-x86_32 "../build/game_jolt/linux-x86_32/$(GAME_SLUG).x86_32"
 
 game_jolt-linux-arm64: import
-	$(GODOT_PATH) --headless --export-release game_jolt-linux-arm64 "build/game_jolt/linux-arm64/$(GAME_SLUG).arm64"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-linux-arm64 "../build/game_jolt/linux-arm64/$(GAME_SLUG).arm64"
 
 game_jolt-windows-x86_64: import
-	$(GODOT_PATH) --headless --export-release game_jolt-windows-x86_64 "build/game_jolt/windows-x86_64/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-windows-x86_64 "../build/game_jolt/windows-x86_64/$(GAME_SLUG).exe"
 
 game_jolt-windows-x86_32: import
-	$(GODOT_PATH) --headless --export-release game_jolt-windows-x86_32 "build/game_jolt/windows-x86_32/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-windows-x86_32 "../build/game_jolt/windows-x86_32/$(GAME_SLUG).exe"
 
 game_jolt-windows-arm64: import
-	$(GODOT_PATH) --headless --export-release game_jolt-windows-arm64 "build/game_jolt/windows-arm64/$(GAME_SLUG).exe"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-windows-arm64 "../build/game_jolt/windows-arm64/$(GAME_SLUG).exe"
 
 game_jolt-macos-universal: import
-	$(GODOT_PATH) --headless --export-release game_jolt-macos-universal "build/game_jolt/macos-universal/$(GAME_SLUG).app"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-macos-universal "../build/game_jolt/macos-universal/$(GAME_SLUG).app"
 
 game_jolt-web: import
-	$(GODOT_PATH) --headless --export-release game_jolt-web "build/game_jolt/web/index.html"
+	cd src && $(GODOT_PATH) --headless --export-release game_jolt-web "../build/game_jolt/web/index.html"

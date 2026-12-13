@@ -78,7 +78,7 @@ jobs:
         uses: "./.github/actions/install-export-templates"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: ${{GODOT_EXPORT_TEMPLATES_SHA_256}}
+          sha_256: ${{ env.GODOT_EXPORT_TEMPLATES_SHA_256 }}
       - name: Inject Version Number
         run: |
           grep 'config/version=".*"' src/project.godot || exit 1 # Need this in project.godot for injection to work

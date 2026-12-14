@@ -132,7 +132,7 @@ jobs:
           # "gh release edit --notes-file" incorrectly interprets hard-wrapping in markdown files as line breaks, so we need to remove all hard-wrapping using pandoc.
           sudo apt-get update
           sudo apt-get install -y pandoc
-          pandoc $notes_file -f markdown -t markdown --wrap=none -o release-notes.md
+          pandoc $notes_file -f markdown -t markdown --wrap=none >> release-notes.md
       - name: Copy Release Notes
         env:
           GH_TOKEN: ${{ github.token }}
